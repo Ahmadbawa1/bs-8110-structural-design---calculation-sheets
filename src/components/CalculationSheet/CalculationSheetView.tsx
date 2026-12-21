@@ -25,10 +25,10 @@ import {
 } from '../Diagrams/VectorDiagrams';
 import { ColumnDiagram, StairDiagram } from '../Diagrams/StairAndColumnDiagrams';
 import { Copy, Check, FileText, Download, Loader2 } from 'lucide-react';
-import { exportSheetToPdf } from '../../utils/exportPdf';
 import { HardyTableChunk, splitHardyCrossByJoints } from '../../utils/hardyTableSplit';
 import { buildSheetKey, getMaterialOverrideNote } from '../../utils/sheetIntegrity';
 import katex from 'katex';
+import 'katex/dist/katex.min.css';
 
 interface CalculationSheetViewProps {
   header: ProjectHeader;
@@ -297,6 +297,7 @@ export const CalculationSheetView: React.FC<CalculationSheetViewProps> = React.m
         .replace(/[/\\?%*:|"<>]/g, '_')
         .replace(/\s+/g, '_');
       const filename = `BS8110_${cleanName}_Sheet_${header.sheetNo || '01'}.pdf`;
+      const { exportSheetToPdf } = await import('../../utils/exportPdf');
       await exportSheetToPdf(header, result, filename, resolvedSheetKey);
     } finally {
       setLocalIsExporting(false);

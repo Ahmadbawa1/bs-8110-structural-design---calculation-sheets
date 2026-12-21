@@ -5,7 +5,7 @@
  * Single-Page Full-Width Design Interface with Direct Calculation & PDF Export
  */
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useMemo, useRef, useState } from 'react';
 import { ElementType, MaterialProperties, ProjectHeader, SheetCalculationResult, SlabType } from '../types/structural';
 import {
   DEFAULT_HEADER,
@@ -23,9 +23,7 @@ import { runColumnDesign } from '../engine/columnEngine';
 import { runFootingDesign } from '../engine/footingEngine';
 import { HeaderBar } from './HeaderBar';
 import { HeaderEditorModal } from './HeaderEditorModal';
-import { CalculationSheetView } from './CalculationSheet/CalculationSheetView';
 import { DesignResultsCard } from './DesignResultsCard';
-import { exportSheetToPdf } from '../utils/exportPdf';
 import { buildSheetKey } from '../utils/sheetIntegrity';
 import { MaterialInspector } from './Inspector/MaterialInspector';
 import {
@@ -40,7 +38,11 @@ import {
   SlabTypeSelectorCard,
   StairInspector,
 } from './Inspector/ElementInspectors';
-import { Calculator, Download, Loader2, AlertTriangle, CheckCircle } from 'lucide-react';
+import { Calculator, Download, Loader2, AlertTriangle } from 'lucide-react';
+
+const CalculationSheetView = lazy(() =>
+  import('./CalculationSheet/CalculationSheetView').then((m) => ({ default: m.CalculationSheetView }))
+);
 
 export const EngineeringWorkspace: React.FC = () => {
   const [activeElement, setActiveElement] = useState<ElementType>('slab');
@@ -235,6 +237,12 @@ export const EngineeringWorkspace: React.FC = () => {
       const filename = `BS8110_${cleanName}_Sheet_${header.sheetNo || '01'}.pdf`;
 
       const targetSheetKey = buildSheetKey(header, resultToExport);
+
+      // Load PDF exporter & CalculationSheetView chunks on demand before capturing
+      const [{ exportSheetToPdf }] = await Promise.all([
+        import('../utils/exportPdf'),
+        import('./CalculationSheet/CalculationSheetView'),
+      ]);
 
       // Wait two animation frames so the offscreen PDF sheet finishes mounting/rendering KaTeX before capture
       await new Promise<void>((resolve) =>
@@ -484,16 +492,18 @@ export const EngineeringWorkspace: React.FC = () => {
                     </div>
                     {showBeamSheetPreview && (
                       <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-100 p-2 sm:p-4">
-                        <CalculationSheetView
-                          header={header}
-                          result={liveCalculationResult}
-                          materials={materials}
-                          sheetKey={buildSheetKey(header, liveCalculationResult)}
-                          sheetRole="preview"
-                          onEditHeader={() => setIsHeaderModalOpen(true)}
-                          onExportPdf={handleExportPdf}
-                          isExporting={isExporting}
-                        />
+                        <Suspense fallback={<div className="py-10 text-center text-xs text-slate-500">Loading calculation sheet...</div>}>
+                          <CalculationSheetView
+                            header={header}
+                            result={liveCalculationResult}
+                            materials={materials}
+                            sheetKey={buildSheetKey(header, liveCalculationResult)}
+                            sheetRole="preview"
+                            onEditHeader={() => setIsHeaderModalOpen(true)}
+                            onExportPdf={handleExportPdf}
+                            isExporting={isExporting}
+                          />
+                        </Suspense>
                       </div>
                     )}
                   </div>
@@ -535,16 +545,18 @@ export const EngineeringWorkspace: React.FC = () => {
                     </div>
                     {showColumnSheetPreview && (
                       <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-100 p-2 sm:p-4">
-                        <CalculationSheetView
-                          header={header}
-                          result={liveCalculationResult}
-                          materials={materials}
-                          sheetKey={buildSheetKey(header, liveCalculationResult)}
-                          sheetRole="preview"
-                          onEditHeader={() => setIsHeaderModalOpen(true)}
-                          onExportPdf={handleExportPdf}
-                          isExporting={isExporting}
-                        />
+                        <Suspense fallback={<div className="py-10 text-center text-xs text-slate-500">Loading calculation sheet...</div>}>
+                          <CalculationSheetView
+                            header={header}
+                            result={liveCalculationResult}
+                            materials={materials}
+                            sheetKey={buildSheetKey(header, liveCalculationResult)}
+                            sheetRole="preview"
+                            onEditHeader={() => setIsHeaderModalOpen(true)}
+                            onExportPdf={handleExportPdf}
+                            isExporting={isExporting}
+                          />
+                        </Suspense>
                       </div>
                     )}
                   </div>
@@ -583,16 +595,18 @@ export const EngineeringWorkspace: React.FC = () => {
                     </div>
                     {showFootingSheetPreview && (
                       <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-100 p-2 sm:p-4">
-                        <CalculationSheetView
-                          header={header}
-                          result={liveCalculationResult}
-                          materials={materials}
-                          sheetKey={buildSheetKey(header, liveCalculationResult)}
-                          sheetRole="preview"
-                          onEditHeader={() => setIsHeaderModalOpen(true)}
-                          onExportPdf={handleExportPdf}
-                          isExporting={isExporting}
-                        />
+                        <Suspense fallback={<div className="py-10 text-center text-xs text-slate-500">Loading calculation sheet...</div>}>
+                          <CalculationSheetView
+                            header={header}
+                            result={liveCalculationResult}
+                            materials={materials}
+                            sheetKey={buildSheetKey(header, liveCalculationResult)}
+                            sheetRole="preview"
+                            onEditHeader={() => setIsHeaderModalOpen(true)}
+                            onExportPdf={handleExportPdf}
+                            isExporting={isExporting}
+                          />
+                        </Suspense>
                       </div>
                     )}
                   </div>
@@ -643,14 +657,16 @@ export const EngineeringWorkspace: React.FC = () => {
           className="no-print pointer-events-none select-none fixed -top-[99999px] -left-[99999px] opacity-0"
           style={{ width: '794px' }}
         >
-          <CalculationSheetView
-            header={header}
-            result={activePdfResult}
-            materials={materials}
-            sheetKey={buildSheetKey(header, activePdfResult)}
-            sheetRole="export"
-            onEditHeader={() => setIsHeaderModalOpen(true)}
-          />
+          <Suspense fallback={null}>
+            <CalculationSheetView
+              header={header}
+              result={activePdfResult}
+              materials={materials}
+              sheetKey={buildSheetKey(header, activePdfResult)}
+              sheetRole="export"
+              onEditHeader={() => setIsHeaderModalOpen(true)}
+            />
+          </Suspense>
         </div>
       )}
     </div>
