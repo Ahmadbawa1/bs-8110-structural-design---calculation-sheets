@@ -1,0 +1,6 @@
+{
+  "name": "BS 8110 Structural Design & Calculation Sheets",
+  "description": "Automated BS 8110-1:1997 & BS 8110-2:1985 structural engineering design suite with interactive input inspector, Hardy Cross continuous beam analysis, multi-storey columns, slabs, stairs, footings, and print-ready 3-column calculation sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

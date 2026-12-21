@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Hide any scrollbars attached to KaTeX math elements and ensure equations wrap cleanly with zero scrollbars */
+.calc-sheet-page .katex {
+  max-width: 100%;
+  font-size: 0.96em;
+  white-space: normal !important;
+  overflow: visible !important;
+}
+.calc-sheet-page .katex .katex-html {
+  white-space: normal !important;
+  overflow: visible !important;
+}
+.calc-sheet-page .katex .base {
+  display: inline-block;
+  margin-top: 1px;
+  margin-bottom: 1px;
+}
+.calc-sheet-page .katex-html,
+.calc-sheet-page .katex-display {
+  overflow: visible !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.calc-sheet-page .katex-html::-webkit-scrollbar,
+.calc-sheet-page .katex-display::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 10mm 10mm 10mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page,
+  .calc-sheet-page {
+    box-shadow: none !important;
+    border: 2px solid #000000 !important;
+    margin: 0 0 10mm 0 !important;
+    padding: 10mm 8mm !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .print-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    background: transparent !important;
+  }
+}
