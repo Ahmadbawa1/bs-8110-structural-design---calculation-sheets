@@ -20,7 +20,7 @@ export const MaterialInspector: React.FC<MaterialInspectorProps> = ({ materials,
       <div className="text-xs font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-3">
         Material Strengths & Concrete Cover
       </div>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {/* Concrete Grade fcu */}
         <div>
           <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
@@ -32,7 +32,7 @@ export const MaterialInspector: React.FC<MaterialInspectorProps> = ({ materials,
               onValueChange={(val) => onChange({ ...materials, fcu: Math.max(15, Math.min(60, val)) })}
               className="w-full text-xs font-mono py-1.5 px-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
             />
-            <div className="flex gap-1 mt-1">
+            <div className="flex flex-wrap gap-1 mt-1.5">
               {[20, 25, 30, 35, 40].map((grade) => (
                 <button
                   key={`fcu-${grade}`}
@@ -62,7 +62,7 @@ export const MaterialInspector: React.FC<MaterialInspectorProps> = ({ materials,
               onValueChange={(val) => onChange({ ...materials, fy: Math.max(100, val) })}
               className="w-full text-xs font-mono py-1.5 px-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
             />
-            <div className="flex gap-1 mt-1">
+            <div className="flex flex-wrap gap-1 mt-1.5">
               {[250, 410, 460, 500].map((fyVal) => (
                 <button
                   key={`fy-${fyVal}`}
@@ -92,7 +92,7 @@ export const MaterialInspector: React.FC<MaterialInspectorProps> = ({ materials,
               onValueChange={(val) => onChange({ ...materials, fyv: Math.max(100, val) })}
               className="w-full text-xs font-mono py-1.5 px-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
             />
-            <div className="flex gap-1 mt-1">
+            <div className="flex flex-wrap gap-1 mt-1.5">
               {[
                 { label: 'Mild (R250)', val: 250 },
                 { label: 'T410', val: 410 },
@@ -126,7 +126,7 @@ export const MaterialInspector: React.FC<MaterialInspectorProps> = ({ materials,
               onValueChange={(val) => onChange({ ...materials, cover: Math.max(10, val) })}
               className="w-full text-xs font-mono py-1.5 px-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
             />
-            <div className="flex gap-1 mt-1">
+            <div className="flex flex-wrap gap-1 mt-1.5">
               {[20, 25, 30, 35, 40].map((cVal) => (
                 <button
                   key={`c-${cVal}`}
@@ -177,7 +177,7 @@ export const SlabRebarDropdown: React.FC<SlabRebarDropdownProps> = ({
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {/* Diameter Selector */}
         <div>
           <label className="text-[10px] text-slate-500 block mb-0.5">Bar Diameter</label>
@@ -265,7 +265,7 @@ export const MemberRebarSelector: React.FC<MemberRebarSelectorProps> = ({
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <div>
           <label className="text-[10px] text-slate-500 block mb-0.5">Bar Count</label>
           <select

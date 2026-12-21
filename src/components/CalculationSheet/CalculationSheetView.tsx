@@ -342,41 +342,41 @@ export const CalculationSheetView: React.FC<CalculationSheetViewProps> = React.m
   return (
     <div className="flex flex-col h-full bg-slate-200/80 dark:bg-slate-950/60 overflow-hidden">
       {/* Top Sheet Toolbar */}
-      <div className="no-print bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-3">
+      <div className="no-print bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg text-xs">
             <button
               onClick={() => setSheetStyle('ruled')}
-              className={`px-2.5 py-1 rounded font-medium transition-colors ${
+              className={`px-2 sm:px-2.5 py-1 rounded font-medium transition-colors ${
                 sheetStyle === 'ruled'
                   ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >
-              Ruled Engineering Sheet
+              Ruled Sheet
             </button>
             <button
               onClick={() => setSheetStyle('cupertino')}
-              className={`px-2.5 py-1 rounded font-medium transition-colors ${
+              className={`px-2 sm:px-2.5 py-1 rounded font-medium transition-colors ${
                 sheetStyle === 'cupertino'
                   ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >
-              Cupertino Minimal
+              Cupertino
             </button>
           </div>
 
           <button
             onClick={onEditHeader}
-            className="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 font-medium"
+            className="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 font-medium whitespace-nowrap"
           >
             <FileText className="w-3.5 h-3.5" />
-            Edit Sheet Header
+            Edit Header
           </button>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Total Pages Count */}
           <span className="text-xs text-slate-500 font-mono hidden sm:inline">
             {totalPages} {totalPages === 1 ? 'Page' : 'Pages'}
@@ -430,9 +430,14 @@ export const CalculationSheetView: React.FC<CalculationSheetViewProps> = React.m
         </div>
       </div>
 
+      {/* Mobile Horizontal Scroll Hint for 794px A4 Sheet */}
+      <div className="no-print md:hidden text-[10px] font-mono text-slate-500 dark:text-slate-400 text-center py-1 px-2 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+        Swipe left/right to view full A4 sheet · Export PDF for crisp A4 printout
+      </div>
+
       {/* Sheet Viewport / Canvas Container */}
       <div
-        className="flex-1 overflow-y-auto p-4 md:p-6 flex flex-col items-center print-container space-y-6"
+        className="flex-1 overflow-auto p-2 sm:p-4 md:p-6 flex flex-col items-start md:items-center print-container space-y-6"
         data-sheet-key={resolvedSheetKey}
         data-sheet-role={sheetRole}
       >

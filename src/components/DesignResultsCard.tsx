@@ -31,14 +31,14 @@ export const DesignResultsCard: React.FC<DesignResultsCardProps> = ({
       : isPass;
 
   return (
-    <div className="bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 rounded-2xl p-6 shadow-sm space-y-5 animate-in fade-in-50 duration-200">
+    <div className="bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4 sm:space-y-5 animate-in fade-in-50 duration-200">
       {/* 1. Header & Overall Compliance Verdict */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
-        <div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="min-w-0">
           <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
             DESIGN OUTPUT
           </div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white break-words">
             {result.title}
           </h3>
         </div>
@@ -101,7 +101,7 @@ export const DesignResultsCard: React.FC<DesignResultsCardProps> = ({
 
       {/* 2. Key Metrics Grid */}
       {activeElement !== 'beam' && (
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
         {activeElement === 'slab' && (() => {
           const sType = data.slabType || 'two-way';
           const govRegion = sType === 'cantilever' ? data.regions?.cantTop : data.regions?.xSpan;

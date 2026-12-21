@@ -330,11 +330,11 @@ export const InteractiveBeamDiagrams: React.FC<InteractiveBeamDiagramsProps> = (
   }, [hoverX, padX, svgWidth, graphWidth, totalLengthM, spans, activeCase, envelopeData]);
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-4">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-5 shadow-xs space-y-4">
       {/* 1. Header & Case Selector */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
-        <div>
-          <div className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+        <div className="min-w-0">
+          <div className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider flex flex-wrap items-center gap-2">
             <span>Critical Bending Moment & Shear Force Envelopes</span>
             <span className="text-[10px] font-normal normal-case px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
               BS 8110 Hardy Cross Solver
@@ -343,12 +343,12 @@ export const InteractiveBeamDiagrams: React.FC<InteractiveBeamDiagramsProps> = (
         </div>
 
         {/* Load Pattern Selector */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <label className="text-[11px] font-medium text-slate-600 dark:text-slate-400">View Pattern:</label>
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 w-full sm:w-auto shrink-0">
+          <label className="text-[11px] font-medium text-slate-600 dark:text-slate-400 shrink-0">View Pattern:</label>
           <select
             value={effectiveSelectedCaseId}
             onChange={(e) => setSelectedCaseId(e.target.value)}
-            className="text-xs font-mono py-1 px-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="flex-1 sm:flex-none max-w-full min-w-0 text-xs font-mono py-1 px-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
           >
             <option value="envelope">★ Critical Governing Envelope</option>
             {(envelopeData?.cases || []).map((c) => (
@@ -371,8 +371,8 @@ export const InteractiveBeamDiagrams: React.FC<InteractiveBeamDiagramsProps> = (
         onMouseLeave={() => setHoverX(null)}
       >
         {/* Hover Readout Tooltip Bar */}
-        <div className="flex items-center justify-between text-[11px] font-mono px-2 py-1 mb-2 bg-white/90 dark:bg-slate-900/90 rounded-lg border border-slate-200 dark:border-slate-800">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono px-2 py-1 mb-2 bg-white/90 dark:bg-slate-900/90 rounded-lg border border-slate-200 dark:border-slate-800">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="text-slate-500">
               Mode: <strong className="text-slate-900 dark:text-white">{selectedCaseId === 'envelope' ? 'Governing Envelope' : activeCase?.patternName}</strong>
             </span>
@@ -396,8 +396,8 @@ export const InteractiveBeamDiagrams: React.FC<InteractiveBeamDiagramsProps> = (
         </div>
 
         {/* Diagram 1: Bending Moment Diagram (BMD) */}
-        <div className="mb-4">
-          <div className="flex justify-between items-center text-[10px] font-mono text-slate-500 uppercase tracking-wider mb-1 px-1">
+        <div className="mb-4 min-w-[540px]">
+          <div className="flex flex-wrap justify-between items-center gap-1 text-[10px] font-mono text-slate-500 uppercase tracking-wider mb-1 px-1">
             <span className="font-bold text-slate-700 dark:text-slate-300">Bending Moment Diagram (BMD)</span>
             <span>Hogging: (-) Top | Sagging: (+) Bottom • Units: kNm</span>
           </div>
@@ -521,8 +521,8 @@ export const InteractiveBeamDiagrams: React.FC<InteractiveBeamDiagramsProps> = (
         </div>
 
         {/* Diagram 2: Shear Force Diagram (SFD) */}
-        <div className="border-t border-slate-200 dark:border-slate-800 pt-3">
-          <div className="flex justify-between items-center text-[10px] font-mono text-slate-500 uppercase tracking-wider mb-1 px-1">
+        <div className="border-t border-slate-200 dark:border-slate-800 pt-3 min-w-[540px]">
+          <div className="flex flex-wrap justify-between items-center gap-1 text-[10px] font-mono text-slate-500 uppercase tracking-wider mb-1 px-1">
             <span className="font-bold text-slate-700 dark:text-slate-300">Shear Force Diagram (SFD)</span>
             <span>Shear Stress Check: V ≤ 0.8√fcu • Units: kN</span>
           </div>

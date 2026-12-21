@@ -263,7 +263,7 @@ export const EngineeringWorkspace: React.FC = () => {
   const activePdfResult = completedResult || liveCalculationResult;
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-slate-100 dark:bg-slate-950 font-sans text-slate-900 dark:text-slate-100">
+    <div className="flex flex-col h-dvh w-full max-w-full overflow-hidden bg-slate-100 dark:bg-slate-950 font-sans text-slate-900 dark:text-slate-100">
       {/* 1. Top Navigation Bar */}
       <HeaderBar
         activeElement={activeElement}
@@ -279,12 +279,12 @@ export const EngineeringWorkspace: React.FC = () => {
       />
 
       {/* 2. Main Full-Width Single-Page Interface */}
-      <main className="flex-1 overflow-y-auto bg-[#F5F5F7] dark:bg-slate-950">
-        <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-6 space-y-6">
+      <main className="flex-1 overflow-y-auto overflow-x-hidden bg-[#F5F5F7] dark:bg-slate-950">
+        <div className="max-w-4xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-6 space-y-5 sm:space-y-6">
           {/* Section Banner */}
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-            <div>
-              <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div className="min-w-0">
+              <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
                 {activeElement === 'slab' &&
                   `Reinforced Concrete Slab Design — ${
                     slabInput.type === 'cantilever'
@@ -472,8 +472,8 @@ export const EngineeringWorkspace: React.FC = () => {
                     mode="reinforcement"
                   />
 
-                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs space-y-3">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-xs space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                       <div>
                         <div className="text-xs font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
                           3-Column BS 8110 Calculation Sheet Preview
@@ -525,8 +525,8 @@ export const EngineeringWorkspace: React.FC = () => {
                     mode="reinforcement"
                   />
 
-                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs space-y-3">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-xs space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                       <div>
                         <div className="text-xs font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
                           3-Column BS 8110 Calculation Sheet Preview
@@ -575,8 +575,8 @@ export const EngineeringWorkspace: React.FC = () => {
                     mode="reinforcement"
                   />
 
-                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs space-y-3">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-xs space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                       <div>
                         <div className="text-xs font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
                           3-Column BS 8110 Calculation Sheet Preview
